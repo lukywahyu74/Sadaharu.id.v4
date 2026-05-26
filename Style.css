@@ -1,0 +1,172 @@
+/* ========= Kustom CSS (dipisah dari index.html) ========= */
+
+/* Glassmorphism Transparan pada Floating Navbar */
+.glass-navbar {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Modifikasi scrollbar agar sesuai estetika gelap */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #052b79;
+}
+::-webkit-scrollbar-thumb {
+  background: #305be9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* Desain lengkungan kustom modern di sisi kanan hero section */
+.clip-path-hero {
+  clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* Custom Scroll progress bar */
+#progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 100;
+  background: transparent;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transition: width 0.1s ease-out;
+}
+
+/* Tombol Tema: sentuhan dan klik lebih responsif */
+#theme-toggle,
+#theme-toggle-mobile {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Lenis smooth scroll fix */
+html.lenis {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-aos] {
+  transition-property: opacity, transform;
+}
+
+/* =========================
+   Theme: Dark ↔ Light
+   ========================= */
+
+/* Light mode: ubah dasar halaman */
+body[data-theme="light"] {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body[data-theme="light"] #progress-bar {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+}
+
+body[data-theme="light"] #cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.12) 0%,
+    rgba(124, 58, 237, 0.05) 45%,
+    transparent 100%
+  );
+}
+
+body[data-theme="light"] .glass-navbar {
+  background: linear-gradient(
+    135deg,
+    rgba(2, 6, 23, 0.06) 0%,
+    rgba(2, 6, 23, 0.02) 100%
+  );
+  border: 1px solid rgba(2, 6, 23, 0.08);
+}
+
+/* =========================
+   Dark elements -> Light overrides
+   karena konten pakai class tailwind bg-slate-900/950/brand-900, dst.
+   ========================= */
+
+/* ubah background section yang dominan */
+body[data-theme="light"] section[id] {
+  background-color: rgba(248, 250, 252, 1) !important;
+}
+
+/* ubah card/box gelap agar tidak tetap hitam */
+/* Tailwind memakai pola bg-.../.. (alpha slash), jadi kita override via prefix match */
+body[data-theme="light"] [class*="bg-slate-950"],
+body[data-theme="light"] [class*="bg-slate-900"],
+body[data-theme="light"] [class*="bg-brand-900"],
+body[data-theme="light"] [class*="bg-brand-900/"],
+body[data-theme="light"] [class*="bg-slate-950/"],
+body[data-theme="light"] [class*="bg-slate-900/"],
+body[data-theme="light"] [class*="bg-slate-900/"],
+body[data-theme="light"] [class*="bg-slate-950/"],
+body[data-theme="light"] [class*="bg-brand-900/"],
+body[data-theme="light"] [class*="bg-brand-accent/"],
+body[data-theme="light"] [class*="bg-brand-purple/"] {
+  background: rgba(248, 250, 252, 1) !important;
+}
+
+/* elemen yang semi-transparan tetap terlihat terang */
+body[data-theme="light"] [class*="bg-slate-950/"],
+body[data-theme="light"] [class*="bg-slate-900/"],
+body[data-theme="light"] [class*="bg-brand-900/"] {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+}
+
+/* perbaiki warna teks utama yang awalnya slate-100 -> hitam */
+body[data-theme="light"] .text-slate-100,
+body[data-theme="light"] .text-slate-300,
+body[data-theme="light"] .text-slate-400,
+body[data-theme="light"] .text-slate-500,
+body[data-theme="light"] .text-slate-600,
+body[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+/* input agar tetap readable */
+body[data-theme="light"] input,
+body[data-theme="light"] textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+}
+
+body[data-theme="light"] input::placeholder,
+body[data-theme="light"] textarea::placeholder {
+  color: rgba(15, 23, 42, 0.45) !important;
+}
+
+/* Cursor Glow Effect */
+#cursor-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.08) 0%,
+    rgba(139, 92, 246, 0.03) 50%,
+    transparent 100%
+  );
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.3s,
+    height 0.3s;
+}
